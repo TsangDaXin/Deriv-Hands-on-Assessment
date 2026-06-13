@@ -22,6 +22,9 @@ class TestNormalizationInvariance:
     @settings(max_examples=100)
     def test_case_invariance(self, ref: str, model: str):
         """Score should be the same regardless of casing."""
+        # Skip Unicode chars where upper/lower isn't round-trippable (e.g., ß→SS)
+        assume(ref.lower() == ref.upper().lower())
+        assume(model.lower() == model.upper().lower())
         score_original = compute_score(ref, model).score
         score_upper = compute_score(ref.upper(), model.upper()).score
         assert score_original == score_upper
