@@ -1,0 +1,13 @@
+[project]
+name = "ai-answer-evaluator"
+version = "1.0.0"
+description = "Lightweight service to evaluate AI model answers against reference answers"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,5 @@
+# Development/testing dependencies
+-r requirements.txt
+pytest==9.*
+httpx==0.28.*
+hypothesis==6.*
